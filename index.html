@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台科 | 官方形象網站</title>
+  <meta name="description" content="專業可靠的合作夥伴 — 歡迎透過網站了解我們的服務項目、最新實績並隨時與我們聯繫。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- 輕量 QR Code 產生器 (若改用自己的 QR 圖片，可直接在下方 SITE_CONFIG 設定 customQrImage) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0f4c81;
+      --primary-dark: #09355c;
+      --primary-light: #e0f2fe;
+      --accent: #06c755; /* LINE 官方綠 */
+      --accent-dark: #05a847;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.12);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --max-w: 1140px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===== 導覽列 ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #1d70b8);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff !important;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      color: var(--text);
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ===== Hero 主視覺 ===== */
+    .hero {
+      padding: 64px 0 48px;
+      background: radial-gradient(circle at top right, #e0f2fe 0%, transparent 45%),
+                  radial-gradient(circle at bottom left, #ecfdf5 0%, transparent 40%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.22;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .hero p.lead {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(15, 76, 129, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-line {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(6, 199, 85, 0.24);
+    }
+
+    .btn-line:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== 公司圖片輪播 Carousel ===== */
+    .carousel-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      background: #0f172a;
+      aspect-ratio: 16 / 10;
+    }
+
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .carousel-slide {
+      position: relative;
+      min-width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slide-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(135deg, #0f4c81 0%, #1e293b 100%);
+    }
+
+    .slide-fallback span {
+      font-size: 0.85rem;
+      opacity: 0.85;
+      margin-top: 6px;
+    }
+
+    .carousel-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 40px 22px 20px;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.82), transparent);
+      color: #fff;
+    }
+
+    .carousel-caption h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .carousel-caption p {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.2s, transform 0.2s;
+      z-index: 2;
+    }
+
+    .carousel-btn:hover {
+      background: #fff;
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .carousel-btn.prev { left: 12px; }
+    .carousel-btn.next { right: 12px; }
+
+    .carousel-dots {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      display: flex;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: width 0.25s, background 0.25s;
+    }
+
+    .carousel-dot.active {
+      width: 24px;
+      background: #fff;
+    }
+
+    /* ===== 區塊通用樣式 ===== */
+    section.section {
+      padding: 72px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 44px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* ===== 服務與優勢 ===== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== 聯絡方式 & QR Code ===== */
+    .contact-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .contact-info-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .info-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+
+    .info-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .info-value {
+      font-weight: 600;
+      font-size: 0.98rem;
+      word-break: break-word;
+    }
+
+    .contact-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .qr-card {
+      background: linear-gradient(160deg, var(--primary) 0%, #0a2d4d 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .qr-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .qr-card p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.84);
+      margin-bottom: 20px;
+    }
+
+    .qr-box {
+      width: 196px;
+      height: 196px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      margin-bottom: 18px;
+    }
+
+    .qr-box img,
+    .qr-box canvas {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain;
+    }
+
+    .qr-hint {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 14px;
+    }
+
+    .btn-copy {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-copy:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      padding: 32px 0 88px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* ===== 手機版浮動快捷聯絡列 ===== */
+    .mobile-sticky-bar {
+      display: none;
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      gap: 10px;
+    }
+
+    .mobile-sticky-bar .btn {
+      flex: 1;
+      padding: 11px 12px;
+      font-size: 0.92rem;
+    }
+
+    /* ===== Toast 提示 ===== */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== RWD 斷點 ===== */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .menu-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px 20px 22px;
+        gap: 16px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero {
+        padding: 36px 0 32px;
+      }
+
+      .hero-stats {
+        gap: 10px;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-info-card,
+      .qr-card {
+        padding: 22px;
+      }
+
+      .mobile-sticky-bar {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 導覽列 -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" id="brandMark">A</span>
+        <span id="navBrandName">公司品牌名稱</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="切換選單" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">服務項目</a>
+        <a href="#gallery">公司實績</a>
+        <a href="#contact">聯絡我們</a>
+        <a href="#contact" class="nav-cta">立即諮詢</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero + 公司圖片輪播 -->
+    <section class="hero" id="gallery">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge" id="heroBadge">✨ 專業服務・值得信賴</div>
+          <h1 id="heroTitle">為您的企業打造更穩健高效的未來</h1>
+          <p class="lead" id="heroSubtitle">
+            在這裡填寫貴公司的核心理念、主要服務與特色優勢。支援手機與電腦自動排版，讓客戶第一眼就找到重點與聯絡方式。
+          </p>
+          <div class="hero-actions">
+            <a href="#" class="btn btn-line" id="heroLineBtn" target="_blank" rel="noopener">
+              💬 LINE 立即諮詢
+            </a>
+            <a href="#contact" class="btn btn-outline">
+              📍 查看聯絡與 QR Code
+            </a>
+          </div>
+          <div class="hero-stats" id="heroStats"></div>
+        </div>
+
+        <!-- 輪播元件 -->
+        <div class="carousel-card" id="carousel" aria-label="公司圖片輪播">
+          <div class="carousel-track" id="carouselTrack"></div>
+          <button class="carousel-btn prev" id="prevBtn" aria-label="上一張">‹</button>
+          <button class="carousel-btn next" id="nextBtn" aria-label="下一張">›</button>
+          <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 服務項目 -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">OUR SERVICES</span>
+          <h2 id="servicesHeading">核心服務與優勢</h2>
+          <p id="servicesSubheading">以專業經驗與快速響應，為每一位客戶提供量身打造的解決方案。</p>
+        </div>
+        <div class="cards-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 聯絡方式與 QR Code -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">CONTACT US</span>
+          <h2>聯絡我們</h2>
+          <p>歡迎透過 LINE、電話或 Email 與我們聯繫，也可掃描右側 QR Code 快速加入。</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <div class="info-list" id="contactInfoList"></div>
+            <div class="contact-buttons" id="contactButtons"></div>
+          </div>
+
+          <div class="qr-card">
+            <h3 id="qrTitle">掃描加入官方 LINE</h3>
+            <p id="qrSubtitle">手機掃碼即可一對一快速諮詢</p>
+            <div class="qr-box" id="qrBox" aria-label="聯絡 QR Code"></div>
+            <div class="qr-hint" id="qrIdHint">ID：@your-line-id</div>
+            <button type="button" class="btn-copy" id="copyLinkBtn">複製聯絡連結</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p id="footerText">© 2026 公司品牌名稱. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 手機版底部固定聯絡列 -->
+  <div class="mobile-sticky-bar">
+    <a href="#" class="btn btn-line" id="mobileLineBtn" target="_blank" rel="noopener">💬 LINE 聯絡</a>
+    <a href="#" class="btn btn-primary" id="mobilePhoneBtn">📞 撥打電話</a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     *  【只要改這裡】公司網站資料設定區 (SITE_CONFIG)
+     *  把下面的範例資料改成你們公司的資訊與圖片路徑，存檔後即可部署上線！
+     * =========================================================================
+     */
+    const SITE_CONFIG = {
+      companyName: "台科",
+      shortMark: "台", // 左上角 Logo 小方塊顯示的文字或縮寫
+      badge: "✨ 專業團隊・品質保證",
+      heroTitle: "歡迎來到台科",
+      heroSubtitle: "測試",
+
+      // 數據亮點（可自由增減，建議維持 3 項）
+      stats: [
+        { value: "10+", label: "年產業經驗" },
+        { value: "500+", label: "服務客戶數" },
+        { value: "99%", label: "客戶滿意度" },
+      ],
+
+      // 公司圖片輪播（把照片放到 images/ 資料夾並修改 image 路徑；若還沒放照片會自動顯示設計底圖）
+      slides: [
+        {
+          image: "images/slide1.jpg",
+          title: "現代化辦公與研發環境",
+          description: "專注細節、重視溝通，打造穩定可靠的產品與服務。",
+        },
+        {
+          image: "images/slide2.jpg",
+          title: "專業顧問團隊協作",
+          description: "從需求訪談到正式上線，全程專人跟進把關。",
+        },
+        {
+          image: "images/slide3.jpg",
+          title: "跨領域合作實績",
+          description: "協助眾多中小企業數位轉型與品牌形象升級。",
+        },
+      ],
+
+      // 服務項目卡片（建議 3 或 6 項）
+      servicesHeading: "核心服務項目",
+      servicesSubheading: "聚焦客戶真實需求，提供透明、高效率且可落地的執行方案。",
+      services: [
+        {
+          icon: "🚀",
+          title: "專案規劃與建置",
+          description: "依據產業特性量身規劃架構與執行時程，確保交付品質與效能。",
+        },
+        {
+          icon: "🛡️",
+          title: "系統維護與顧問",
+          description: "提供長期技術支援、定期檢查與優化建議，讓營運穩定無憂。",
+        },
+        {
+          icon: "🤝",
+          title: "一對一專屬客服",
+          description: "透過 LINE 或電話即時回覆需求，大幅縮短溝通與等待時間。",
+        },
+      ],
+
+      // 聯絡資訊（填上真實資料，留空 "" 的項目會自動隱藏）
+      contact: {
+        lineId: "", // 若有 LINE ID（例如 @xxx）可填寫；留空則會顯示下方 LINE 連結
+        lineUrl: "https://line.me/ti/p/-RNurpT-un", // LINE 加好友 / 官方帳號連結
+        phone: "02-1234-5678",
+        email: "contact@example.com",
+        address: "台北市信義區範例路 100 號 5 樓",
+        mapUrl: "https://maps.google.com/?q=台北市信義區",
+        hours: "週一至週五 09:00 - 18:00",
+      },
+
+      // QR Code 設定：
+      // 1) 若要自動依據下方 link 產生 QR Code，customImage 請維持 ""
+      // 2) 若想直接放 LINE 下載的 QR Code 圖檔，請填例如 "images/line-qr.png"
+      qrCode: {
+        title: "掃描加入 LINE",
+        subtitle: "手機掃碼即可與專人線上聯繫",
+        link: "https://line.me/ti/p/-RNurpT-un",
+        customImage: "",
+      },
+    };
+
+    /* ======================== 以下為自動渲染邏輯（通常不需修改） ======================== */
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function applyConfig() {
+      document.title = `${SITE_CONFIG.companyName} | 官方形象網站`;
+      document.getElementById("brandMark").textContent = SITE_CONFIG.shortMark;
+      document.getElementById("navBrandName").textContent = SITE_CONFIG.companyName;
+      document.getElementById("heroBadge").textContent = SITE_CONFIG.badge;
+      document.getElementById("heroTitle").textContent = SITE_CONFIG.heroTitle;
+      document.getElementById("heroSubtitle").textContent = SITE_CONFIG.heroSubtitle;
+      document.getElementById("servicesHeading").textContent = SITE_CONFIG.servicesHeading;
+      document.getElementById("servicesSubheading").textContent = SITE_CONFIG.servicesSubheading;
+      document.getElementById("footerText").textContent = `© ${new Date().getFullYear()} ${SITE_CONFIG.companyName}. All rights reserved.`;
+
+      // LINE & Phone 按鈕連結
+      const lineHref = SITE_CONFIG.contact.lineUrl || "#contact";
+      const phoneHref = SITE_CONFIG.contact.phone ? `tel:${SITE_CONFIG.contact.phone.replace(/\s+/g, "")}` : "#contact";
+      document.getElementById("heroLineBtn").href = lineHref;
+      document.getElementById("mobileLineBtn").href = lineHref;
+      document.getElementById("mobilePhoneBtn").href = phoneHref;
+
+      // 數據亮點
+      const statsEl = document.getElementById("heroStats");
+      statsEl.innerHTML = SITE_CONFIG.stats
+        .map(
+          (item) => `
+          <div>
+            <div class="stat-num">${item.value}</div>
+            <div class="stat-label">${item.label}</div>
+          </div>`
+        )
+        .join("");
+
+      // 服務項目卡片
+      const servicesGrid = document.getElementById("servicesGrid");
+      servicesGrid.innerHTML = SITE_CONFIG.services
+        .map(
+          (s) => `
+          <article class="card">
+            <div class="card-icon">${s.icon}</div>
+            <h3>${s.title}</h3>
+            <p>${s.description}</p>
+          </article>`
+        )
+        .join("");
+
+      // 聯絡資訊列表
+      const c = SITE_CONFIG.contact;
+      const items = [
+        { icon: "💬", label: "LINE 聯絡", value: c.lineId || c.lineUrl },
+        { icon: "📞", label: "聯絡電話", value: c.phone },
+        { icon: "✉️", label: "電子信箱", value: c.email },
+        { icon: "📍", label: "公司地址", value: c.address },
+        { icon: "🕒", label: "營業時間", value: c.hours },
+      ].filter((item) => item.value);
+
+      document.getElementById("contactInfoList").innerHTML = items
+        .map(
+          (item) => `
+          <div class="info-item">
+            <div class="info-icon">${item.icon}</div>
+            <div>
+              <div class="info-label">${item.label}</div>
+              <div class="info-value">${item.value}</div>
+            </div>
+          </div>`
+        )
+        .join("");
+
+      // 聯絡動作按鈕
+      const buttons = [];
+      if (c.lineUrl) {
+        buttons.push(`<a class="btn btn-line" href="${c.lineUrl}" target="_blank" rel="noopener">💬 LINE 線上聯繫</a>`);
+      }
+      if (c.phone) {
+        buttons.push(`<a class="btn btn-primary" href="${phoneHref}">📞 立即撥打電話</a>`);
+      }
+      if (c.email) {
+        buttons.push(`<a class="btn btn-outline" href="mailto:${c.email}">✉️ 寄送 Email</a>`);
+      }
+      if (c.mapUrl) {
+        buttons.push(`<a class="btn btn-outline" href="${c.mapUrl}" target="_blank" rel="noopener">🗺️ 地圖導航</a>`);
+      }
+      document.getElementById("contactButtons").innerHTML = buttons.join("");
+
+      // QR Code 區塊
+      document.getElementById("qrTitle").textContent = SITE_CONFIG.qrCode.title;
+      document.getElementById("qrSubtitle").textContent = SITE_CONFIG.qrCode.subtitle;
+      document.getElementById("qrIdHint").textContent = c.lineId ? `LINE ID：${c.lineId}` : SITE_CONFIG.qrCode.link;
+
+      const copyBtn = document.getElementById("copyLinkBtn");
+      copyBtn.addEventListener("click", async () => {
+        const targetText = SITE_CONFIG.qrCode.link || c.lineUrl || window.location.href;
+        try {
+          await navigator.clipboard.writeText(targetText);
+          showToast("已複製聯絡連結！");
+        } catch {
+          showToast("請長按或手動複製連結");
+        }
+      });
+    }
+
+    function initCarousel() {
+      const track = document.getElementById("carouselTrack");
+      const dotsEl = document.getElementById("carouselDots");
+      const slides = SITE_CONFIG.slides;
+      let currentIndex = 0;
+      let autoplayTimer = null;
+
+      track.innerHTML = slides
+        .map(
+          (slide, idx) => `
+          <div class="carousel-slide">
+            <img src="${slide.image}" alt="${slide.title}" loading="${idx === 0 ? "eager" : "lazy"}"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="slide-fallback" style="display:none;">
+              <strong>圖片 ${idx + 1}：${slide.title}</strong>
+              <span>請將照片放入 ${slide.image} 即可顯示真實圖片</span>
+            </div>
+            <div class="carousel-caption">
+              <h3>${slide.title}</h3>
+              <p>${slide.description}</p>
+            </div>
+          </div>`
+        )
+        .join("");
+
+      dotsEl.innerHTML = slides
+        .map((_, idx) => `<button class="carousel-dot ${idx === 0 ? "active" : ""}" aria-label="切換至第 ${idx + 1} 張"></button>`)
+        .join("");
+
+      const dots = Array.from(dotsEl.querySelectorAll(".carousel-dot"));
+
+      function goTo(index) {
+        currentIndex = (index + slides.length) % slides.length;
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        dots.forEach((dot, i) => dot.classList.toggle("active", i === currentIndex));
+      }
+
+      document.getElementById("prevBtn").addEventListener("click", () => goTo(currentIndex - 1));
+      document.getElementById("nextBtn").addEventListener("click", () => goTo(currentIndex + 1));
+      dots.forEach((dot, idx) => dot.addEventListener("click", () => goTo(idx)));
+
+      // 手機觸控左右滑動
+      let touchStartX = 0;
+      track.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      track.addEventListener("touchend", (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 40) {
+          goTo(diff > 0 ? currentIndex - 1 : currentIndex + 1);
+        }
+      }, { passive: true });
+
+      function startAutoplay() {
+        stopAutoplay();
+        if (slides.length > 1) {
+          autoplayTimer = setInterval(() => goTo(currentIndex + 1), 4500);
+        }
+      }
+
+      function stopAutoplay() {
+        if (autoplayTimer) clearInterval(autoplayTimer);
+      }
+
+      const carousel = document.getElementById("carousel");
+      carousel.addEventListener("mouseenter", stopAutoplay);
+      carousel.addEventListener("mouseleave", startAutoplay);
+      startAutoplay();
+    }
+
+    function renderQrCode() {
+      const qrBox = document.getElementById("qrBox");
+      const { customImage, link } = SITE_CONFIG.qrCode;
+
+      if (customImage) {
+        qrBox.innerHTML = `<img src="${customImage}" alt="官方聯絡 QR Code" />`;
+        return;
+      }
+
+      const targetLink = link || SITE_CONFIG.contact.lineUrl || window.location.href;
+      if (typeof QRCode !== "undefined") {
+        qrBox.innerHTML = "";
+        new QRCode(qrBox, {
+          text: targetLink,
+          width: 168,
+          height: 168,
+          colorDark: "#0f172a",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M,
+        });
+      } else {
+        qrBox.innerHTML = `<span style="color:#475569;font-size:12px;">QR Code 載入中或離線中</span>`;
+      }
+    }
+
+    function initMobileMenu() {
+      const toggle = document.getElementById("menuToggle");
+      const links = document.getElementById("navLinks");
+      toggle.addEventListener("click", () => {
+        const isOpen = links.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(isOpen));
+      });
+      links.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          links.classList.remove("open");
+          toggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      applyConfig();
+      initCarousel();
+      initMobileMenu();
+      // 等待 defer 的 qrcodejs 載入完成
+      setTimeout(renderQrCode, 100);
+    });
+    window.addEventListener("load", renderQrCode);
+  </script>
+</body>
+</html>
