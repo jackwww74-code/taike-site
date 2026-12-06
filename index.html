@@ -4,9 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>台科 | 數位名片</title>
+  <meta property="og:title" content="台科 | 數位名片" />
+  <meta property="og:description" content="測試 — 點擊查看數位名片或透過 LINE 傳送互動卡片" />
+  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
 
   <style>
@@ -37,7 +41,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 20px 0 28px;
+      padding: 18px 0 28px;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -45,6 +49,59 @@
       width: 100%;
       max-width: 820px;
       margin: 0 auto;
+    }
+
+    /* 頂部 LIFF 一鍵分享列 */
+    .liff-share-bar {
+      margin: 0 18px 18px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .liff-share-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .liff-share-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .liff-share-status {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    .btn-share-liff {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      background: var(--line-green);
+      color: #fff;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-share-liff:hover {
+      background: var(--line-green-hover);
+    }
+
+    .btn-share-liff:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     /* 頂部頭像與名稱（仿照 LINE 聊天室上方） */
@@ -195,10 +252,6 @@
       background: var(--line-green-hover);
     }
 
-    .btn-primary:active {
-      transform: scale(0.99);
-    }
-
     .btn-secondary {
       display: flex;
       align-items: center;
@@ -220,7 +273,6 @@
       background: #f3f4f6;
     }
 
-    /* 卡片內嵌 QR Code 區塊 */
     .card-qr-wrap {
       display: flex;
       flex-direction: column;
@@ -248,7 +300,6 @@
       object-fit: contain;
     }
 
-    /* 左右懸浮箭頭按鈕（仿照範例截圖右側圓形 > 按鈕） */
     .scroll-arrow {
       position: absolute;
       top: 50%;
@@ -274,20 +325,14 @@
       transform: translateY(-50%) scale(1.06);
     }
 
-    .scroll-arrow.prev {
-      left: 8px;
-    }
-
-    .scroll-arrow.next {
-      right: 8px;
-    }
+    .scroll-arrow.prev { left: 8px; }
+    .scroll-arrow.next { right: 8px; }
 
     .scroll-arrow.hidden {
       opacity: 0;
       pointer-events: none;
     }
 
-    /* 底部指示點 */
     .dots-bar {
       display: flex;
       justify-content: center;
@@ -310,7 +355,6 @@
       background: rgba(255, 255, 255, 0.85);
     }
 
-    /* 彈出視窗（QR Code / 詳細介紹） */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -400,18 +444,32 @@
       .flex-card {
         flex: 0 0 82vw;
       }
+      .btn-share-liff {
+        width: 100%;
+      }
     }
   </style>
 </head>
 <body>
   <div class="viewer-shell">
+    <!-- LINE LIFF 一鍵傳送卡片列 -->
+    <div class="liff-share-bar">
+      <div class="liff-share-info">
+        <div class="liff-share-title">傳送名片卡片到 LINE 聊天室</div>
+        <div class="liff-share-status" id="liffStatus">正在連線 LINE LIFF...</div>
+      </div>
+      <button type="button" class="btn-share-liff" id="shareTargetBtn" disabled>
+        📤 選擇好友／群組傳送
+      </button>
+    </div>
+
     <!-- 上方頭像與名稱 -->
     <div class="sender-bar">
       <div class="sender-avatar" id="senderAvatar">台</div>
       <div class="sender-name" id="senderName">台科</div>
     </div>
 
-    <!-- 橫向卡片輪播 -->
+    <!-- 橫向卡片輪播預覽 -->
     <div class="carousel-wrapper">
       <div class="cards-track" id="cardsTrack"></div>
       <button class="scroll-arrow prev hidden" id="prevBtn" aria-label="往左滑動">‹</button>
@@ -437,32 +495,35 @@
   <script>
     /**
      * =========================================================================
-     *  【只要改這裡】數位名片 / 橫向卡片設定區 (CARD_CONFIG)
-     *  依照你的範例截圖設計，可自由修改文字、上方色塊/圖片、按鈕與新增卡片！
+     *  【只要改這裡】LINE LIFF 與數位名片設定區 (CARD_CONFIG)
+     *  修改這裡後推上 GitHub，網頁預覽與傳進 LINE 聊天室的 Flex 卡片會同步更新！
      * =========================================================================
      */
     const CARD_CONFIG = {
+      liffId: "2013016919-M0qBH1Mb",
+      siteUrl: "https://jackwww74-code.github.io/taike-site/",
       pageTitle: "台科 | 數位名片",
       senderName: "台科",
       senderShort: "台",
-      senderAvatarImage: "", // 可填頭像圖片路徑，例如 "images/avatar.jpg"，留空則顯示文字頭像
+      senderAvatarImage: "", // 頭像圖片完整網址或相對路徑，例如 "images/avatar.jpg"
 
       lineUrl: "https://line.me/ti/p/-RNurpT-un",
-      email: "", // 填入 Email（例如 "contact@example.com"），有填會顯示「寄 Email」按鈕
-      phone: "", // 填入電話（例如 "0912-345-678"）
+      email: "", // 有填 Email 時（例如 "example@example.com"），第一張卡會顯示「寄 Email」按鈕
+      phone: "",
 
       cards: [
         {
-          // 第 1 張卡：主名片
+          // 第 1 張卡：主名片（也會傳送到 LINE 聊天室）
+          includeInFlex: true,
           heroColor: "#1f3b64",
-          heroImage: "", // 想放公司封面圖可填 "images/slide1.jpg"，留空則顯示上方深藍底色
+          heroImage: "", // 可填圖片路徑（例如 "images/slide1.jpg"），留空則顯示上方深藍底色
           title: "台科",
           subtitle: "測試",
           meta: [
-            // 有需要可取消註解或直接填寫：
+            // 有需要可取消註解並填寫：
             // "手機：0912-345-678",
             // "Email：example@example.com",
-            // "專長：專案管理、數位工具應用",
+            // "專長：專案管理、BIM",
           ],
           primaryBtn: {
             label: "加 LINE 聯絡",
@@ -471,29 +532,35 @@
           },
           secondaryBtn: {
             label: "顯示 QR Code",
-            type: "qrModal", // 若有設定 email 也可改成 "mailto"
+            type: "qrModal",
+            // 傳進 LINE 聊天室時要打開的連結（若上面有填 email，也可直接改成 mailto）
+            flexLabel: "查看名片網頁",
+            flexUri: "https://jackwww74-code.github.io/taike-site/",
           },
         },
         {
-          // 第 2 張卡：簡介 / 服務項目
+          // 第 2 張卡：簡介／我在做的事（也會傳送到 LINE 聊天室）
+          includeInFlex: true,
           heroColor: "#386796",
-          heroImage: "", // 想放圖片可填 "images/slide2.jpg"
+          heroImage: "",
           title: "關於我們",
           subtitle: "測試\n歡迎透過 LINE 與我們聯繫洽談合作與最新消息。",
           meta: [],
           primaryBtn: {
             label: "了解更多",
             type: "infoModal",
+            flexUri: "https://line.me/ti/p/-RNurpT-un",
             modalTitle: "台科 — 更多資訊",
-            modalDesc: "簡介：測試\n\n點擊下方按鈕可直接加入 LINE 聯繫，或掃描第 3 張卡片的 QR Code。",
+            modalDesc: "簡介：測試\n\n點擊下方按鈕可直接加入 LINE 聯繫。",
             modalActionLabel: "立即加 LINE",
             modalActionUrl: "https://line.me/ti/p/-RNurpT-un",
           },
         },
         {
-          // 第 3 張卡：LINE QR Code 快速掃碼卡
+          // 第 3 張卡：網頁內快速掃碼卡
+          includeInFlex: false,
           heroColor: "#244c72",
-          heroImage: "", // 想放圖片可填 "images/slide3.jpg"
+          heroImage: "",
           title: "掃碼加 LINE",
           subtitle: "手機掃描 QR Code 即可快速聯絡",
           showQr: true,
@@ -512,14 +579,232 @@
       ],
     };
 
-    /* ======================== 以下為渲染與互動邏輯 ======================== */
+    /* ======================== Flex Message 組裝器 ======================== */
+
+    function toAbsoluteHttpsUrl(pathOrUrl) {
+      if (!pathOrUrl) return "";
+      if (/^https:\/\//i.test(pathOrUrl)) return pathOrUrl;
+      try {
+        return new URL(pathOrUrl, CARD_CONFIG.siteUrl).href;
+      } catch {
+        return "";
+      }
+    }
+
+    function buildFlexMessage() {
+      const bubbles = CARD_CONFIG.cards
+        .filter((card) => card.includeInFlex !== false)
+        .map((card, idx) => {
+          const bubble = { type: "bubble" };
+          const absHero = toAbsoluteHttpsUrl(card.heroImage);
+
+          if (absHero) {
+            bubble.hero = {
+              type: "image",
+              url: absHero,
+              size: "full",
+              aspectRatio: "20:11",
+              aspectMode: "cover",
+            };
+          } else {
+            bubble.header = {
+              type: "box",
+              layout: "vertical",
+              backgroundColor: card.heroColor || "#1f3b64",
+              paddingAll: "0px",
+              contents: [
+                {
+                  type: "box",
+                  layout: "vertical",
+                  height: "136px",
+                  contents: [],
+                },
+              ],
+            };
+          }
+
+          const bodyContents = [];
+          if (card.title) {
+            bodyContents.push({
+              type: "text",
+              text: card.title,
+              weight: "bold",
+              size: "xl",
+              color: "#111827",
+              wrap: true,
+            });
+          }
+          if (card.subtitle) {
+            bodyContents.push({
+              type: "text",
+              text: card.subtitle,
+              size: "md",
+              color: "#374151",
+              wrap: true,
+              margin: "md",
+            });
+          }
+          if (card.meta && card.meta.length > 0) {
+            card.meta.forEach((line, mIdx) => {
+              if (!line) return;
+              bodyContents.push({
+                type: "text",
+                text: line,
+                size: "sm",
+                color: "#6B7280",
+                wrap: true,
+                margin: mIdx === 0 ? "md" : "xs",
+              });
+            });
+          }
+
+          bubble.body = {
+            type: "box",
+            layout: "vertical",
+            spacing: "xs",
+            contents: bodyContents,
+          };
+
+          const footerContents = [];
+          if (card.primaryBtn) {
+            const pUri = card.primaryBtn.flexUri || card.primaryBtn.url || CARD_CONFIG.lineUrl;
+            footerContents.push({
+              type: "button",
+              style: "primary",
+              color: "#06C755",
+              height: "md",
+              action: {
+                type: "uri",
+                label: (card.primaryBtn.label || "了解更多").slice(0, 20),
+                uri: pUri,
+              },
+            });
+          }
+
+          if (idx === 0 && CARD_CONFIG.email) {
+            footerContents.push({
+              type: "button",
+              style: "link",
+              color: "#1E4B85",
+              height: "sm",
+              action: {
+                type: "uri",
+                label: "寄 Email",
+                uri: `mailto:${CARD_CONFIG.email}`,
+              },
+            });
+          } else if (card.secondaryBtn) {
+            const sUri = card.secondaryBtn.flexUri || card.secondaryBtn.url || CARD_CONFIG.siteUrl;
+            footerContents.push({
+              type: "button",
+              style: "link",
+              color: "#1E4B85",
+              height: "sm",
+              action: {
+                type: "uri",
+                label: (card.secondaryBtn.flexLabel || card.secondaryBtn.label || "查看").slice(0, 20),
+                uri: sUri,
+              },
+            });
+          }
+
+          if (footerContents.length > 0) {
+            bubble.footer = {
+              type: "box",
+              layout: "vertical",
+              spacing: "sm",
+              contents: footerContents,
+            };
+          }
+
+          return bubble;
+        });
+
+      return {
+        type: "flex",
+        altText: `${CARD_CONFIG.senderName} — 數位名片`,
+        contents: {
+          type: "carousel",
+          contents: bubbles,
+        },
+      };
+    }
+
+    /* ======================== LINE LIFF 控制 ======================== */
+
+    async function shareToLine() {
+      const statusEl = document.getElementById("liffStatus");
+      if (typeof liff === "undefined") {
+        showToast("LIFF SDK 尚未載入");
+        return;
+      }
+      if (!liff.isLoggedIn()) {
+        liff.login({ redirectUri: window.location.href });
+        return;
+      }
+      if (!liff.isApiAvailable("shareTargetPicker")) {
+        statusEl.textContent = "目前環境不支援 Share Target Picker，請在 LINE App 內開啟此 LIFF 連結。";
+        showToast("請用手機 LINE App 開啟連結");
+        return;
+      }
+
+      try {
+        const flexMsg = buildFlexMessage();
+        const res = await liff.shareTargetPicker([flexMsg]);
+        if (res) {
+          showToast("已成功傳送到 LINE 聊天室！");
+          statusEl.textContent = "✅ 已傳送！可再次點擊按鈕繼續分享給其他好友。";
+        } else {
+          showToast("已取消傳送");
+        }
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = `傳送失敗：${err.message || err}（請確認 LINE Developers 已勾選 chat_message.write 與開啟 Share target picker）`;
+        showToast("傳送失敗，請查看上方提示");
+      }
+    }
+
+    async function initLiff() {
+      const statusEl = document.getElementById("liffStatus");
+      const shareBtn = document.getElementById("shareTargetBtn");
+
+      if (typeof liff === "undefined") {
+        statusEl.textContent = "無法載入 LINE LIFF SDK，請檢查網路連線。";
+        return;
+      }
+
+      try {
+        await liff.init({ liffId: CARD_CONFIG.liffId });
+        shareBtn.disabled = false;
+        shareBtn.addEventListener("click", shareToLine);
+
+        if (!liff.isLoggedIn()) {
+          statusEl.textContent = "尚未登入 LINE，點擊右側按鈕登入後即可傳送卡片。";
+          shareBtn.textContent = "🔑 登入 LINE 並傳送卡片";
+        } else {
+          statusEl.textContent = "已就緒！點擊右側按鈕即可選擇好友或群組傳送下方卡片。";
+          shareBtn.textContent = "📤 選擇好友／群組傳送";
+
+          // 若網址加上 ?share=1，打開後自動跳出選擇對象畫面
+          const params = new URLSearchParams(window.location.search);
+          if (params.get("share") === "1" && liff.isApiAvailable("shareTargetPicker")) {
+            shareToLine();
+          }
+        }
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = `LIFF 初始化失敗：${err.message || err}`;
+      }
+    }
+
+    /* ======================== 網頁預覽渲染與互動 ======================== */
 
     function showToast(msg) {
       const toast = document.getElementById("toast");
       toast.textContent = msg;
       toast.classList.add("show");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
     }
 
     function openQrModal() {
@@ -625,7 +910,6 @@
         const article = document.createElement("article");
         article.className = "flex-card";
 
-        // 卡片上方視覺區
         const hero = document.createElement("div");
         hero.className = "card-hero";
         hero.style.backgroundColor = card.heroColor || "#1f3b64";
@@ -638,7 +922,6 @@
         }
         article.appendChild(hero);
 
-        // 卡片內容區
         const body = document.createElement("div");
         body.className = "card-body";
 
@@ -684,12 +967,12 @@
         const pBtn = createActionButton(card.primaryBtn, "btn-primary");
         if (pBtn) actions.appendChild(pBtn);
 
-        if (card.secondaryBtn) {
-          const sBtn = createActionButton(card.secondaryBtn, "btn-secondary");
-          if (sBtn) actions.appendChild(sBtn);
-        } else if (idx === 0 && CARD_CONFIG.email) {
+        if (idx === 0 && CARD_CONFIG.email) {
           const mailBtn = createActionButton({ label: "寄 Email", type: "mailto" }, "btn-secondary");
           if (mailBtn) actions.appendChild(mailBtn);
+        } else if (card.secondaryBtn) {
+          const sBtn = createActionButton(card.secondaryBtn, "btn-secondary");
+          if (sBtn) actions.appendChild(sBtn);
         }
 
         body.appendChild(actions);
@@ -760,7 +1043,6 @@
       updateNavState();
     }
 
-    // 關閉彈窗
     document.getElementById("modalClose").addEventListener("click", () => {
       document.getElementById("modalBackdrop").classList.remove("open");
     });
@@ -773,6 +1055,7 @@
     window.addEventListener("DOMContentLoaded", () => {
       renderApp();
       renderInlineQrs();
+      initLiff();
     });
     window.addEventListener("load", renderInlineQrs);
   </script>
